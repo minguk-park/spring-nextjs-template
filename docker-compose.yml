@@ -1,0 +1,26 @@
+services:
+  backend:
+    container_name: spring-backend
+    build: ./backend
+    restart: always
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://${MYSQL_HOST}:3306/${MYSQL_DATABASE}?useSSL=false&serverTimezone=Asia/Seoul
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+
+  frontend:
+    container_name: spring-frontend
+    build: ./frontend
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      BACKEND_URL: http://backend:8080
+      VIRTUAL_HOST: ${COMPOSE_HOST}
+      LETSENCRYPT_HOST: ${COMPOSE_HOST}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+
+networks:
+  default:
+    name: reverse-proxy
