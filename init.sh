@@ -67,6 +67,8 @@ find . -type f \( -name "*.java" -o -name "*.gradle" -o -name "*.yml" -o -name "
   $SED_CMD "s/Spring Blog/${DISPLAY_NAME}/g" "$file"
   $SED_CMD "s/spring-backend/${PROJECT_NAME}-backend/g" "$file"
   $SED_CMD "s/spring-frontend/${PROJECT_NAME}-frontend/g" "$file"
+  $SED_CMD "s/your_database/${SNAKE_NAME}/g" "$file"
+  $SED_CMD "s/your-domain\.com/${PROJECT_NAME}.example.com/g" "$file"
 done
 
 echo "2/4 Java 디렉토리 이동 중..."
