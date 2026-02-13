@@ -59,7 +59,7 @@ fi
 # 파일 내용 치환 (순서 중요: 긴 패턴부터)
 find . -type f \( -name "*.java" -o -name "*.gradle" -o -name "*.yml" -o -name "*.yaml" \
   -o -name "*.tsx" -o -name "*.ts" -o -name "*.json" -o -name "*.md" -o -name "*.properties" \
-  -o -name "Dockerfile" -o -name ".env*" \) \
+  -o -name "*.properties.example" -o -name "Dockerfile" -o -name ".env*" \) \
   ! -path "./.git/*" ! -path "*/node_modules/*" ! -name "init.sh" | while read file; do
   $SED_CMD "s/SpringPractice/${PASCAL_NAME}/g" "$file"
   $SED_CMD "s/spring-practice/${PROJECT_NAME}/g" "$file"
@@ -105,7 +105,7 @@ if [ -f "$OLD_TEST" ]; then
   mv "$OLD_TEST" "$NEW_TEST"
 fi
 
-echo "4/4 정리 중..."
+echo "4/5 정리 중..."
 
 # sed 백업 파일 삭제 (macOS)
 find . -name "*''" -delete 2>/dev/null || true
@@ -117,14 +117,30 @@ rmdir "${NEW_PKG_DIR}/seeder" 2>/dev/null || true
 # Flyway 시드 마이그레이션 삭제
 rm -f backend/src/main/resources/db/migration/V3__seed_data.sql 2>/dev/null || true
 
+echo "5/5 환경 설정 파일 생성 중..."
+
+# example 파일을 실제 설정 파일로 복사
+cp backend/src/main/resources/application-local.properties.example \
+   backend/src/main/resources/application-local.properties
+cp frontend/.env.example frontend/.env
+
 # 이 스크립트 자체 삭제
 rm -f init.sh
 
 echo ""
 echo "=== 초기화 완료 ==="
 echo ""
+echo "📌 설정 필요한 파일:"
+echo "  1. backend/src/main/resources/application-local.properties"
+echo "     → DB명, 비밀번호 수정"
+echo "  2. frontend/.env"
+echo "     → BACKEND_URL 확인"
+echo "  3. .env.example → .env (배포 시)"
+echo "     → 도메인, DB 접속 정보 설정"
+echo ""
 echo "다음 단계:"
-echo "  git init"
-echo "  git add ."
-echo "  git commit -m 'init: ${PROJECT_NAME} 프로젝트 생성'"
+echo "  1. 위 파일들 수정"
+echo "  2. git init && git add . && git commit -m 'init: ${PROJECT_NAME} 프로젝트 생성'"
+echo "  3. backend: ./gradlew bootRun"
+echo "  4. frontend: npm install && npm run dev"
 echo ""
