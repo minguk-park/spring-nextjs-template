@@ -16,7 +16,7 @@ services:
     depends_on:
       - backend
     environment:
-      BACKEND_URL: http://backend:8080
+      BACKEND_URL: http://spring-backend:8080
       VIRTUAL_HOST: ${COMPOSE_HOST}
       LETSENCRYPT_HOST: ${COMPOSE_HOST}
       LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
